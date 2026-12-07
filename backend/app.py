@@ -12,7 +12,10 @@ import time
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
-DB_PATH = os.path.join(os.path.dirname(__file__), "students.db")
+DB_PATH = os.environ.get(
+    "STUDENT_DB_PATH",
+    os.path.join(os.path.dirname(__file__), "students.db")
+)
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads", "profiles")
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 
