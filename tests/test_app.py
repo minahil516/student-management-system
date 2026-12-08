@@ -2,6 +2,7 @@
 import os
 import sys
 import pytest
+import uuid
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKEND_DIR = os.path.join(PROJECT_DIR, "backend")
@@ -43,11 +44,13 @@ def test_register_page_loads(client):
 
 
 def test_registration(client):
+    unique_email = f"test_{uuid.uuid4().hex}@example.com"
+
     response = client.post(
         "/register",
         json={
             "username": "testuser",
-            "email": "test@example.com",
+            "email": unique_email,
             "password": "test123"
         }
     )
