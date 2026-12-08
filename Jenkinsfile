@@ -25,13 +25,17 @@ pipeline {
             }
         }
 
-        stage('Package Application') {
-            steps {
-                bat '''
-                "C:\\Users\\lenovo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -c "import zipfile,pathlib; roots=[pathlib.Path(x) for x in ['application.py','Procfile','requirements.txt','backend','static','templates']]; z=zipfile.ZipFile('StudentManagementSystem.zip','w',zipfile.ZIP_DEFLATED); [z.write(p,p.as_posix()) for r in roots for p in ([r] if r.is_file() else r.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.name != 'students.db']; z.close()"
-                '''
-            }
-        }
+        
+
+stage('Package Application') {
+    steps {
+        bat '''
+        "C:\\Users\\lenovo\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -c "import zipfile,pathlib; z=zipfile.ZipFile('StudentManagementSystem.zip','w',zipfile.ZIP_DEFLATED); roots=['backend','static','templates']; [(z.write(p,p.as_posix())) for r in roots for p in pathlib.Path(r).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name != 'students.db']; z.writestr('application.py','from backend.app import app as application'+chr(10)); z.writestr('Procfile','web: gunicorn application:application'+chr(10)); z.writestr('requirements.txt','Flask==3.1.2'+chr(10)+'flask-cors==6.0.1'+chr(10)+'Werkzeug==3.1.4'+chr(10)+'gunicorn'+chr(10)); z.close()"
+        '''
+    }
+}
+
+
 
         stage('Deploy to AWS') {
             steps {
