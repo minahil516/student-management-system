@@ -44,20 +44,19 @@ def test_register_page_loads(client):
 
 
 def test_registration(client):
-    unique_email = f"test_{uuid.uuid4().hex}@example.com"
+    unique_id = uuid.uuid4().hex
 
     response = client.post(
         "/register",
         json={
-            "username": "testuser",
-            "email": unique_email,
+            "username": f"testuser_{unique_id}",
+            "email": f"test_{unique_id}@example.com",
             "password": "test123"
         }
     )
 
     assert response.status_code == 200
     assert response.json["message"] == "Registration successful"
-
 
 def test_login_with_wrong_password(client):
     response = client.post(
